@@ -1,0 +1,2616 @@
+{
+  "grados": [
+    {
+      "id": "g1",
+      "nombre": "1°",
+      "divisiones": [
+        {
+          "id": "d1",
+          "nombre": "A",
+          "aula": "Aula 1"
+        }
+      ]
+    },
+    {
+      "id": "g2",
+      "nombre": "2°",
+      "divisiones": [
+        {
+          "id": "d2",
+          "nombre": "A",
+          "aula": "Aula 2"
+        }
+      ]
+    },
+    {
+      "id": "g3",
+      "nombre": "3°",
+      "divisiones": [
+        {
+          "id": "d3",
+          "nombre": "A",
+          "aula": "Aula 3"
+        }
+      ]
+    },
+    {
+      "id": "g4",
+      "nombre": "4°",
+      "divisiones": [
+        {
+          "id": "d4",
+          "nombre": "A",
+          "aula": "Aula 4"
+        }
+      ]
+    },
+    {
+      "id": "g5",
+      "nombre": "5°",
+      "divisiones": [
+        {
+          "id": "d5",
+          "nombre": "A",
+          "aula": "Aula 5"
+        }
+      ]
+    },
+    {
+      "id": "g6",
+      "nombre": "6°",
+      "divisiones": [
+        {
+          "id": "d6",
+          "nombre": "A",
+          "aula": "Aula 6"
+        }
+      ]
+    },
+    {
+      "id": "g7",
+      "nombre": "7°",
+      "divisiones": [
+        {
+          "id": "d7",
+          "nombre": "A",
+          "aula": "Aula 7"
+        }
+      ]
+    }
+  ],
+  "dias": [
+    "lun",
+    "mar",
+    "mie",
+    "jue",
+    "vie"
+  ],
+  "jornada": {
+    "desde": "07:00",
+    "hasta": "12:00",
+    "bloque": 40
+  },
+  "recreoMinutos": 10,
+  "recreos": [
+    {
+      "id": "r1",
+      "nombre": "Recreo mañana",
+      "dia": "todos",
+      "desde": "09:00",
+      "hasta": "09:10",
+      "grados": []
+    },
+    {
+      "id": "r2",
+      "nombre": "Recreo tarde",
+      "dia": "todos",
+      "desde": "11:10",
+      "hasta": "11:20",
+      "grados": []
+    }
+  ],
+  "profesores": [
+    {
+      "id": "p1",
+      "nombre": "Ana Ferreyra",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p2",
+      "nombre": "Martín Salinas",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p3",
+      "nombre": "Lucía Pereyra",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p4",
+      "nombre": "Diego Alarcón",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p5",
+      "nombre": "Carolina Vidal",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p6",
+      "nombre": "Federico Ríos",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p7",
+      "nombre": "Valeria Mendoza",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p8",
+      "nombre": "Javier Córdoba",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p9",
+      "nombre": "Mariana Ledesma",
+      "indisponibilidades": []
+    },
+    {
+      "id": "p10",
+      "nombre": "Pablo Bustos",
+      "indisponibilidades": []
+    }
+  ],
+  "clases": [
+    {
+      "id": "c1",
+      "dia": "lun",
+      "divisionId": "d1",
+      "asignatura": "Lenguaje y Lectura",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p1",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c2",
+      "dia": "lun",
+      "divisionId": "d2",
+      "asignatura": "Ciencias Sociales",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p4",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c3",
+      "dia": "lun",
+      "divisionId": "d3",
+      "asignatura": "Plástica",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p7",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c4",
+      "dia": "lun",
+      "divisionId": "d4",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p10",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c5",
+      "dia": "lun",
+      "divisionId": "d5",
+      "asignatura": "Ciencias Naturales",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p3",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c6",
+      "dia": "lun",
+      "divisionId": "d6",
+      "asignatura": "Educación Física",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p6",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c7",
+      "dia": "lun",
+      "divisionId": "d7",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p9",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c8",
+      "dia": "lun",
+      "divisionId": "d1",
+      "asignatura": "Matemática",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p2",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c9",
+      "dia": "lun",
+      "divisionId": "d2",
+      "asignatura": "Inglés",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p5",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c10",
+      "dia": "lun",
+      "divisionId": "d3",
+      "asignatura": "Música",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p8",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c11",
+      "dia": "lun",
+      "divisionId": "d4",
+      "asignatura": "Lenguaje",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p1",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c12",
+      "dia": "lun",
+      "divisionId": "d5",
+      "asignatura": "Ciencias Sociales",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p4",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c13",
+      "dia": "lun",
+      "divisionId": "d6",
+      "asignatura": "Arte",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p7",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c14",
+      "dia": "lun",
+      "divisionId": "d7",
+      "asignatura": "Tecnología e Informática",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p10",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c15",
+      "dia": "lun",
+      "divisionId": "d1",
+      "asignatura": "Ciencias Naturales",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p3",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c16",
+      "dia": "lun",
+      "divisionId": "d2",
+      "asignatura": "Educación Física",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p6",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c17",
+      "dia": "lun",
+      "divisionId": "d3",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p9",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c18",
+      "dia": "lun",
+      "divisionId": "d4",
+      "asignatura": "Matemática",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p2",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c19",
+      "dia": "lun",
+      "divisionId": "d5",
+      "asignatura": "Inglés",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p5",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c20",
+      "dia": "lun",
+      "divisionId": "d6",
+      "asignatura": "Música",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p8",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c21",
+      "dia": "lun",
+      "divisionId": "d7",
+      "asignatura": "Lengua y Literatura",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p1",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c22",
+      "dia": "lun",
+      "divisionId": "d1",
+      "asignatura": "Ciencias Sociales",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p4",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c23",
+      "dia": "lun",
+      "divisionId": "d2",
+      "asignatura": "Plástica",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p7",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c24",
+      "dia": "lun",
+      "divisionId": "d3",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p10",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c25",
+      "dia": "lun",
+      "divisionId": "d4",
+      "asignatura": "Ciencias Naturales",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p3",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c26",
+      "dia": "lun",
+      "divisionId": "d5",
+      "asignatura": "Educación Física",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p6",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c27",
+      "dia": "lun",
+      "divisionId": "d6",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p9",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c28",
+      "dia": "lun",
+      "divisionId": "d7",
+      "asignatura": "Matemática",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p2",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c29",
+      "dia": "lun",
+      "divisionId": "d1",
+      "asignatura": "Inglés",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p5",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c30",
+      "dia": "lun",
+      "divisionId": "d2",
+      "asignatura": "Música",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p8",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c31",
+      "dia": "lun",
+      "divisionId": "d3",
+      "asignatura": "Lenguaje",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p1",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c32",
+      "dia": "lun",
+      "divisionId": "d4",
+      "asignatura": "Ciencias Sociales",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p4",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c33",
+      "dia": "lun",
+      "divisionId": "d5",
+      "asignatura": "Arte",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p7",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c34",
+      "dia": "lun",
+      "divisionId": "d6",
+      "asignatura": "Tecnología e Informática",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p10",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c35",
+      "dia": "lun",
+      "divisionId": "d7",
+      "asignatura": "Ciencias Naturales",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p3",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c36",
+      "dia": "lun",
+      "divisionId": "d1",
+      "asignatura": "Educación Física",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p6",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c37",
+      "dia": "lun",
+      "divisionId": "d2",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p9",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c38",
+      "dia": "lun",
+      "divisionId": "d3",
+      "asignatura": "Matemática",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p2",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c39",
+      "dia": "lun",
+      "divisionId": "d4",
+      "asignatura": "Inglés",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p5",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c40",
+      "dia": "lun",
+      "divisionId": "d5",
+      "asignatura": "Música",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p8",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c41",
+      "dia": "lun",
+      "divisionId": "d6",
+      "asignatura": "Lengua y Literatura",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p1",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c42",
+      "dia": "lun",
+      "divisionId": "d7",
+      "asignatura": "Ciencias Sociales",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p4",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c43",
+      "dia": "lun",
+      "divisionId": "d1",
+      "asignatura": "Plástica",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p7",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c44",
+      "dia": "lun",
+      "divisionId": "d2",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p10",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c45",
+      "dia": "lun",
+      "divisionId": "d3",
+      "asignatura": "Ciencias Naturales",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p3",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c46",
+      "dia": "lun",
+      "divisionId": "d4",
+      "asignatura": "Educación Física",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p6",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c47",
+      "dia": "lun",
+      "divisionId": "d5",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p9",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c48",
+      "dia": "lun",
+      "divisionId": "d6",
+      "asignatura": "Matemática",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p2",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c49",
+      "dia": "lun",
+      "divisionId": "d7",
+      "asignatura": "Inglés",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p5",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c50",
+      "dia": "mar",
+      "divisionId": "d1",
+      "asignatura": "Ciencias Naturales",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p3",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c51",
+      "dia": "mar",
+      "divisionId": "d2",
+      "asignatura": "Educación Física",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p6",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c52",
+      "dia": "mar",
+      "divisionId": "d3",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p9",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c53",
+      "dia": "mar",
+      "divisionId": "d4",
+      "asignatura": "Matemática",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p2",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c54",
+      "dia": "mar",
+      "divisionId": "d5",
+      "asignatura": "Inglés",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p5",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c55",
+      "dia": "mar",
+      "divisionId": "d6",
+      "asignatura": "Música",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p8",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c56",
+      "dia": "mar",
+      "divisionId": "d7",
+      "asignatura": "Lengua y Literatura",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p1",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c57",
+      "dia": "mar",
+      "divisionId": "d1",
+      "asignatura": "Ciencias Sociales",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p4",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c58",
+      "dia": "mar",
+      "divisionId": "d2",
+      "asignatura": "Plástica",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p7",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c59",
+      "dia": "mar",
+      "divisionId": "d3",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p10",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c60",
+      "dia": "mar",
+      "divisionId": "d4",
+      "asignatura": "Ciencias Naturales",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p3",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c61",
+      "dia": "mar",
+      "divisionId": "d5",
+      "asignatura": "Educación Física",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p6",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c62",
+      "dia": "mar",
+      "divisionId": "d6",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p9",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c63",
+      "dia": "mar",
+      "divisionId": "d7",
+      "asignatura": "Matemática",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p2",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c64",
+      "dia": "mar",
+      "divisionId": "d1",
+      "asignatura": "Inglés",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p5",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c65",
+      "dia": "mar",
+      "divisionId": "d2",
+      "asignatura": "Música",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p8",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c66",
+      "dia": "mar",
+      "divisionId": "d3",
+      "asignatura": "Lenguaje",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p1",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c67",
+      "dia": "mar",
+      "divisionId": "d4",
+      "asignatura": "Ciencias Sociales",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p4",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c68",
+      "dia": "mar",
+      "divisionId": "d5",
+      "asignatura": "Arte",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p7",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c69",
+      "dia": "mar",
+      "divisionId": "d6",
+      "asignatura": "Tecnología e Informática",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p10",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c70",
+      "dia": "mar",
+      "divisionId": "d7",
+      "asignatura": "Ciencias Naturales",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p3",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c71",
+      "dia": "mar",
+      "divisionId": "d1",
+      "asignatura": "Educación Física",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p6",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c72",
+      "dia": "mar",
+      "divisionId": "d2",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p9",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c73",
+      "dia": "mar",
+      "divisionId": "d3",
+      "asignatura": "Matemática",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p2",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c74",
+      "dia": "mar",
+      "divisionId": "d4",
+      "asignatura": "Inglés",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p5",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c75",
+      "dia": "mar",
+      "divisionId": "d5",
+      "asignatura": "Música",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p8",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c76",
+      "dia": "mar",
+      "divisionId": "d6",
+      "asignatura": "Lengua y Literatura",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p1",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c77",
+      "dia": "mar",
+      "divisionId": "d7",
+      "asignatura": "Ciencias Sociales",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p4",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c78",
+      "dia": "mar",
+      "divisionId": "d1",
+      "asignatura": "Plástica",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p7",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c79",
+      "dia": "mar",
+      "divisionId": "d2",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p10",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c80",
+      "dia": "mar",
+      "divisionId": "d3",
+      "asignatura": "Ciencias Naturales",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p3",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c81",
+      "dia": "mar",
+      "divisionId": "d4",
+      "asignatura": "Educación Física",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p6",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c82",
+      "dia": "mar",
+      "divisionId": "d5",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p9",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c83",
+      "dia": "mar",
+      "divisionId": "d6",
+      "asignatura": "Matemática",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p2",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c84",
+      "dia": "mar",
+      "divisionId": "d7",
+      "asignatura": "Inglés",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p5",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c85",
+      "dia": "mar",
+      "divisionId": "d1",
+      "asignatura": "Música",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p8",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c86",
+      "dia": "mar",
+      "divisionId": "d2",
+      "asignatura": "Lenguaje y Lectura",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p1",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c87",
+      "dia": "mar",
+      "divisionId": "d3",
+      "asignatura": "Ciencias Sociales",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p4",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c88",
+      "dia": "mar",
+      "divisionId": "d4",
+      "asignatura": "Plástica",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p7",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c89",
+      "dia": "mar",
+      "divisionId": "d5",
+      "asignatura": "Tecnología e Informática",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p10",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c90",
+      "dia": "mar",
+      "divisionId": "d6",
+      "asignatura": "Ciencias Naturales",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p3",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c91",
+      "dia": "mar",
+      "divisionId": "d7",
+      "asignatura": "Educación Física",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p6",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c92",
+      "dia": "mar",
+      "divisionId": "d1",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p9",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c93",
+      "dia": "mar",
+      "divisionId": "d2",
+      "asignatura": "Matemática",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p2",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c94",
+      "dia": "mar",
+      "divisionId": "d3",
+      "asignatura": "Inglés",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p5",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c95",
+      "dia": "mar",
+      "divisionId": "d4",
+      "asignatura": "Música",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p8",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c96",
+      "dia": "mar",
+      "divisionId": "d5",
+      "asignatura": "Lengua y Literatura",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p1",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c97",
+      "dia": "mar",
+      "divisionId": "d6",
+      "asignatura": "Ciencias Sociales",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p4",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c98",
+      "dia": "mar",
+      "divisionId": "d7",
+      "asignatura": "Arte",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p7",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c99",
+      "dia": "mie",
+      "divisionId": "d1",
+      "asignatura": "Inglés",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p5",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c100",
+      "dia": "mie",
+      "divisionId": "d2",
+      "asignatura": "Música",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p8",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c101",
+      "dia": "mie",
+      "divisionId": "d3",
+      "asignatura": "Lenguaje",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p1",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c102",
+      "dia": "mie",
+      "divisionId": "d4",
+      "asignatura": "Ciencias Sociales",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p4",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c103",
+      "dia": "mie",
+      "divisionId": "d5",
+      "asignatura": "Arte",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p7",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c104",
+      "dia": "mie",
+      "divisionId": "d6",
+      "asignatura": "Tecnología e Informática",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p10",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c105",
+      "dia": "mie",
+      "divisionId": "d7",
+      "asignatura": "Ciencias Naturales",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p3",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c106",
+      "dia": "mie",
+      "divisionId": "d1",
+      "asignatura": "Educación Física",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p6",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c107",
+      "dia": "mie",
+      "divisionId": "d2",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p9",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c108",
+      "dia": "mie",
+      "divisionId": "d3",
+      "asignatura": "Matemática",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p2",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c109",
+      "dia": "mie",
+      "divisionId": "d4",
+      "asignatura": "Inglés",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p5",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c110",
+      "dia": "mie",
+      "divisionId": "d5",
+      "asignatura": "Música",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p8",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c111",
+      "dia": "mie",
+      "divisionId": "d6",
+      "asignatura": "Lengua y Literatura",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p1",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c112",
+      "dia": "mie",
+      "divisionId": "d7",
+      "asignatura": "Ciencias Sociales",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p4",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c113",
+      "dia": "mie",
+      "divisionId": "d1",
+      "asignatura": "Plástica",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p7",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c114",
+      "dia": "mie",
+      "divisionId": "d2",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p10",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c115",
+      "dia": "mie",
+      "divisionId": "d3",
+      "asignatura": "Ciencias Naturales",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p3",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c116",
+      "dia": "mie",
+      "divisionId": "d4",
+      "asignatura": "Educación Física",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p6",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c117",
+      "dia": "mie",
+      "divisionId": "d5",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p9",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c118",
+      "dia": "mie",
+      "divisionId": "d6",
+      "asignatura": "Matemática",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p2",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c119",
+      "dia": "mie",
+      "divisionId": "d7",
+      "asignatura": "Inglés",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p5",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c120",
+      "dia": "mie",
+      "divisionId": "d1",
+      "asignatura": "Música",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p8",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c121",
+      "dia": "mie",
+      "divisionId": "d2",
+      "asignatura": "Lenguaje y Lectura",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p1",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c122",
+      "dia": "mie",
+      "divisionId": "d3",
+      "asignatura": "Ciencias Sociales",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p4",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c123",
+      "dia": "mie",
+      "divisionId": "d4",
+      "asignatura": "Plástica",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p7",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c124",
+      "dia": "mie",
+      "divisionId": "d5",
+      "asignatura": "Tecnología e Informática",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p10",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c125",
+      "dia": "mie",
+      "divisionId": "d6",
+      "asignatura": "Ciencias Naturales",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p3",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c126",
+      "dia": "mie",
+      "divisionId": "d7",
+      "asignatura": "Educación Física",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p6",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c127",
+      "dia": "mie",
+      "divisionId": "d1",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p9",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c128",
+      "dia": "mie",
+      "divisionId": "d2",
+      "asignatura": "Matemática",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p2",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c129",
+      "dia": "mie",
+      "divisionId": "d3",
+      "asignatura": "Inglés",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p5",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c130",
+      "dia": "mie",
+      "divisionId": "d4",
+      "asignatura": "Música",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p8",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c131",
+      "dia": "mie",
+      "divisionId": "d5",
+      "asignatura": "Lengua y Literatura",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p1",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c132",
+      "dia": "mie",
+      "divisionId": "d6",
+      "asignatura": "Ciencias Sociales",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p4",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c133",
+      "dia": "mie",
+      "divisionId": "d7",
+      "asignatura": "Arte",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p7",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c134",
+      "dia": "mie",
+      "divisionId": "d1",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p10",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c135",
+      "dia": "mie",
+      "divisionId": "d2",
+      "asignatura": "Ciencias Naturales",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p3",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c136",
+      "dia": "mie",
+      "divisionId": "d3",
+      "asignatura": "Educación Física",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p6",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c137",
+      "dia": "mie",
+      "divisionId": "d4",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p9",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c138",
+      "dia": "mie",
+      "divisionId": "d5",
+      "asignatura": "Matemática",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p2",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c139",
+      "dia": "mie",
+      "divisionId": "d6",
+      "asignatura": "Inglés",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p5",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c140",
+      "dia": "mie",
+      "divisionId": "d7",
+      "asignatura": "Música",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p8",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c141",
+      "dia": "mie",
+      "divisionId": "d1",
+      "asignatura": "Lenguaje y Lectura",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p1",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c142",
+      "dia": "mie",
+      "divisionId": "d2",
+      "asignatura": "Ciencias Sociales",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p4",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c143",
+      "dia": "mie",
+      "divisionId": "d3",
+      "asignatura": "Plástica",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p7",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c144",
+      "dia": "mie",
+      "divisionId": "d4",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p10",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c145",
+      "dia": "mie",
+      "divisionId": "d5",
+      "asignatura": "Ciencias Naturales",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p3",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c146",
+      "dia": "mie",
+      "divisionId": "d6",
+      "asignatura": "Educación Física",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p6",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c147",
+      "dia": "mie",
+      "divisionId": "d7",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p9",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c148",
+      "dia": "jue",
+      "divisionId": "d1",
+      "asignatura": "Plástica",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p7",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c149",
+      "dia": "jue",
+      "divisionId": "d2",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p10",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c150",
+      "dia": "jue",
+      "divisionId": "d3",
+      "asignatura": "Ciencias Naturales",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p3",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c151",
+      "dia": "jue",
+      "divisionId": "d4",
+      "asignatura": "Educación Física",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p6",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c152",
+      "dia": "jue",
+      "divisionId": "d5",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p9",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c153",
+      "dia": "jue",
+      "divisionId": "d6",
+      "asignatura": "Matemática",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p2",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c154",
+      "dia": "jue",
+      "divisionId": "d7",
+      "asignatura": "Inglés",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p5",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c155",
+      "dia": "jue",
+      "divisionId": "d1",
+      "asignatura": "Música",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p8",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c156",
+      "dia": "jue",
+      "divisionId": "d2",
+      "asignatura": "Lenguaje y Lectura",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p1",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c157",
+      "dia": "jue",
+      "divisionId": "d3",
+      "asignatura": "Ciencias Sociales",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p4",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c158",
+      "dia": "jue",
+      "divisionId": "d4",
+      "asignatura": "Plástica",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p7",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c159",
+      "dia": "jue",
+      "divisionId": "d5",
+      "asignatura": "Tecnología e Informática",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p10",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c160",
+      "dia": "jue",
+      "divisionId": "d6",
+      "asignatura": "Ciencias Naturales",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p3",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c161",
+      "dia": "jue",
+      "divisionId": "d7",
+      "asignatura": "Educación Física",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p6",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c162",
+      "dia": "jue",
+      "divisionId": "d1",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p9",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c163",
+      "dia": "jue",
+      "divisionId": "d2",
+      "asignatura": "Matemática",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p2",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c164",
+      "dia": "jue",
+      "divisionId": "d3",
+      "asignatura": "Inglés",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p5",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c165",
+      "dia": "jue",
+      "divisionId": "d4",
+      "asignatura": "Música",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p8",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c166",
+      "dia": "jue",
+      "divisionId": "d5",
+      "asignatura": "Lengua y Literatura",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p1",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c167",
+      "dia": "jue",
+      "divisionId": "d6",
+      "asignatura": "Ciencias Sociales",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p4",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c168",
+      "dia": "jue",
+      "divisionId": "d7",
+      "asignatura": "Arte",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p7",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c169",
+      "dia": "jue",
+      "divisionId": "d1",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p10",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c170",
+      "dia": "jue",
+      "divisionId": "d2",
+      "asignatura": "Ciencias Naturales",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p3",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c171",
+      "dia": "jue",
+      "divisionId": "d3",
+      "asignatura": "Educación Física",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p6",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c172",
+      "dia": "jue",
+      "divisionId": "d4",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p9",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c173",
+      "dia": "jue",
+      "divisionId": "d5",
+      "asignatura": "Matemática",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p2",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c174",
+      "dia": "jue",
+      "divisionId": "d6",
+      "asignatura": "Inglés",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p5",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c175",
+      "dia": "jue",
+      "divisionId": "d7",
+      "asignatura": "Música",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p8",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c176",
+      "dia": "jue",
+      "divisionId": "d1",
+      "asignatura": "Lenguaje y Lectura",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p1",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c177",
+      "dia": "jue",
+      "divisionId": "d2",
+      "asignatura": "Ciencias Sociales",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p4",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c178",
+      "dia": "jue",
+      "divisionId": "d3",
+      "asignatura": "Plástica",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p7",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c179",
+      "dia": "jue",
+      "divisionId": "d4",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p10",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c180",
+      "dia": "jue",
+      "divisionId": "d5",
+      "asignatura": "Ciencias Naturales",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p3",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c181",
+      "dia": "jue",
+      "divisionId": "d6",
+      "asignatura": "Educación Física",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p6",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c182",
+      "dia": "jue",
+      "divisionId": "d7",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p9",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c183",
+      "dia": "jue",
+      "divisionId": "d1",
+      "asignatura": "Matemática",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p2",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c184",
+      "dia": "jue",
+      "divisionId": "d2",
+      "asignatura": "Inglés",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p5",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c185",
+      "dia": "jue",
+      "divisionId": "d3",
+      "asignatura": "Música",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p8",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c186",
+      "dia": "jue",
+      "divisionId": "d4",
+      "asignatura": "Lenguaje",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p1",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c187",
+      "dia": "jue",
+      "divisionId": "d5",
+      "asignatura": "Ciencias Sociales",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p4",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c188",
+      "dia": "jue",
+      "divisionId": "d6",
+      "asignatura": "Arte",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p7",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c189",
+      "dia": "jue",
+      "divisionId": "d7",
+      "asignatura": "Tecnología e Informática",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p10",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c190",
+      "dia": "jue",
+      "divisionId": "d1",
+      "asignatura": "Ciencias Naturales",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p3",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c191",
+      "dia": "jue",
+      "divisionId": "d2",
+      "asignatura": "Educación Física",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p6",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c192",
+      "dia": "jue",
+      "divisionId": "d3",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p9",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c193",
+      "dia": "jue",
+      "divisionId": "d4",
+      "asignatura": "Matemática",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p2",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c194",
+      "dia": "jue",
+      "divisionId": "d5",
+      "asignatura": "Inglés",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p5",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c195",
+      "dia": "jue",
+      "divisionId": "d6",
+      "asignatura": "Música",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p8",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c196",
+      "dia": "jue",
+      "divisionId": "d7",
+      "asignatura": "Lengua y Literatura",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p1",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c197",
+      "dia": "vie",
+      "divisionId": "d1",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p9",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c198",
+      "dia": "vie",
+      "divisionId": "d2",
+      "asignatura": "Matemática",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p2",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c199",
+      "dia": "vie",
+      "divisionId": "d3",
+      "asignatura": "Inglés",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p5",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c200",
+      "dia": "vie",
+      "divisionId": "d4",
+      "asignatura": "Música",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p8",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c201",
+      "dia": "vie",
+      "divisionId": "d5",
+      "asignatura": "Lengua y Literatura",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p1",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c202",
+      "dia": "vie",
+      "divisionId": "d6",
+      "asignatura": "Ciencias Sociales",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p4",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c203",
+      "dia": "vie",
+      "divisionId": "d7",
+      "asignatura": "Arte",
+      "desde": "07:00",
+      "hasta": "07:40",
+      "profesorId": "p7",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c204",
+      "dia": "vie",
+      "divisionId": "d1",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p10",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c205",
+      "dia": "vie",
+      "divisionId": "d2",
+      "asignatura": "Ciencias Naturales",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p3",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c206",
+      "dia": "vie",
+      "divisionId": "d3",
+      "asignatura": "Educación Física",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p6",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c207",
+      "dia": "vie",
+      "divisionId": "d4",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p9",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c208",
+      "dia": "vie",
+      "divisionId": "d5",
+      "asignatura": "Matemática",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p2",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c209",
+      "dia": "vie",
+      "divisionId": "d6",
+      "asignatura": "Inglés",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p5",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c210",
+      "dia": "vie",
+      "divisionId": "d7",
+      "asignatura": "Música",
+      "desde": "07:40",
+      "hasta": "08:20",
+      "profesorId": "p8",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c211",
+      "dia": "vie",
+      "divisionId": "d1",
+      "asignatura": "Lenguaje y Lectura",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p1",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c212",
+      "dia": "vie",
+      "divisionId": "d2",
+      "asignatura": "Ciencias Sociales",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p4",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c213",
+      "dia": "vie",
+      "divisionId": "d3",
+      "asignatura": "Plástica",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p7",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c214",
+      "dia": "vie",
+      "divisionId": "d4",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p10",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c215",
+      "dia": "vie",
+      "divisionId": "d5",
+      "asignatura": "Ciencias Naturales",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p3",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c216",
+      "dia": "vie",
+      "divisionId": "d6",
+      "asignatura": "Educación Física",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p6",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c217",
+      "dia": "vie",
+      "divisionId": "d7",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "08:20",
+      "hasta": "09:00",
+      "profesorId": "p9",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c218",
+      "dia": "vie",
+      "divisionId": "d1",
+      "asignatura": "Matemática",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p2",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c219",
+      "dia": "vie",
+      "divisionId": "d2",
+      "asignatura": "Inglés",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p5",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c220",
+      "dia": "vie",
+      "divisionId": "d3",
+      "asignatura": "Música",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p8",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c221",
+      "dia": "vie",
+      "divisionId": "d4",
+      "asignatura": "Lenguaje",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p1",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c222",
+      "dia": "vie",
+      "divisionId": "d5",
+      "asignatura": "Ciencias Sociales",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p4",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c223",
+      "dia": "vie",
+      "divisionId": "d6",
+      "asignatura": "Arte",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p7",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c224",
+      "dia": "vie",
+      "divisionId": "d7",
+      "asignatura": "Tecnología e Informática",
+      "desde": "09:10",
+      "hasta": "09:50",
+      "profesorId": "p10",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c225",
+      "dia": "vie",
+      "divisionId": "d1",
+      "asignatura": "Ciencias Naturales",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p3",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c226",
+      "dia": "vie",
+      "divisionId": "d2",
+      "asignatura": "Educación Física",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p6",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c227",
+      "dia": "vie",
+      "divisionId": "d3",
+      "asignatura": "Convivencia y Juegos",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p9",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c228",
+      "dia": "vie",
+      "divisionId": "d4",
+      "asignatura": "Matemática",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p2",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c229",
+      "dia": "vie",
+      "divisionId": "d5",
+      "asignatura": "Inglés",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p5",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c230",
+      "dia": "vie",
+      "divisionId": "d6",
+      "asignatura": "Música",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p8",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c231",
+      "dia": "vie",
+      "divisionId": "d7",
+      "asignatura": "Lengua y Literatura",
+      "desde": "09:50",
+      "hasta": "10:30",
+      "profesorId": "p1",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c232",
+      "dia": "vie",
+      "divisionId": "d1",
+      "asignatura": "Ciencias Sociales",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p4",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c233",
+      "dia": "vie",
+      "divisionId": "d2",
+      "asignatura": "Plástica",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p7",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c234",
+      "dia": "vie",
+      "divisionId": "d3",
+      "asignatura": "Manualidades y Tecnología",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p10",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c235",
+      "dia": "vie",
+      "divisionId": "d4",
+      "asignatura": "Ciencias Naturales",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p3",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c236",
+      "dia": "vie",
+      "divisionId": "d5",
+      "asignatura": "Educación Física",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p6",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c237",
+      "dia": "vie",
+      "divisionId": "d6",
+      "asignatura": "Formación Ética y Ciudadana",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p9",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c238",
+      "dia": "vie",
+      "divisionId": "d7",
+      "asignatura": "Matemática",
+      "desde": "10:30",
+      "hasta": "11:10",
+      "profesorId": "p2",
+      "aula": "Aula 7"
+    },
+    {
+      "id": "c239",
+      "dia": "vie",
+      "divisionId": "d1",
+      "asignatura": "Inglés",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p5",
+      "aula": "Aula 1"
+    },
+    {
+      "id": "c240",
+      "dia": "vie",
+      "divisionId": "d2",
+      "asignatura": "Música",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p8",
+      "aula": "Aula 2"
+    },
+    {
+      "id": "c241",
+      "dia": "vie",
+      "divisionId": "d3",
+      "asignatura": "Lenguaje",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p1",
+      "aula": "Aula 3"
+    },
+    {
+      "id": "c242",
+      "dia": "vie",
+      "divisionId": "d4",
+      "asignatura": "Ciencias Sociales",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p4",
+      "aula": "Aula 4"
+    },
+    {
+      "id": "c243",
+      "dia": "vie",
+      "divisionId": "d5",
+      "asignatura": "Arte",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p7",
+      "aula": "Aula 5"
+    },
+    {
+      "id": "c244",
+      "dia": "vie",
+      "divisionId": "d6",
+      "asignatura": "Tecnología e Informática",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p10",
+      "aula": "Aula 6"
+    },
+    {
+      "id": "c245",
+      "dia": "vie",
+      "divisionId": "d7",
+      "asignatura": "Ciencias Naturales",
+      "desde": "11:20",
+      "hasta": "12:00",
+      "profesorId": "p3",
+      "aula": "Aula 7"
+    }
+  ]
+}

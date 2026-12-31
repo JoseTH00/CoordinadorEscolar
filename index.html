@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coordinador Escolar · Horario sin choques</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f7b4f'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' font-family='sans-serif' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand">
+        <img src="logo.png" alt="Logo del Instituto" class="brand-logo">
+        <h1>Coordinador Escolar</h1>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="main-tabs">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="tabs" id="main-tabs" role="tablist" aria-label="Secciones">
+      <button type="button" class="tab active" data-tab="config" role="tab" aria-selected="true">Configuración</button>
+      <button type="button" class="tab" data-tab="horario" role="tab" aria-selected="false">Horario</button>
+      <button type="button" class="tab" data-tab="libres" role="tab" aria-selected="false">Profesores libres</button>
+      <button type="button" class="tab" data-tab="imprimir" role="tab" aria-selected="false">Imprimir</button>
+      <button type="button" class="tab" data-tab="datos" role="tab" aria-selected="false">Datos</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-config" class="panel active" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Grados y divisiones</h2>
+          <button type="button" id="add-grado" class="btn primary" data-act="add-grado">+ Agregar grado</button>
+        </div>
+        <p class="help">Usá la nomenclatura de tu escuela: podés tener un solo grado, divisiones con otros nombres o
+          ninguna división.</p>
+        <div id="grados-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Jornada y días</h2>
+        <div class="grid-form">
+          <label>Jornada desde <input type="time" id="jornada-desde" step="300"></label>
+          <label>Jornada hasta <input type="time" id="jornada-hasta" step="300"></label>
+          <label>Tamaño de bloque (min) <input type="number" id="jornada-bloque" min="5" max="240" step="5"></label>
+          <label>Duración máxima del recreo (min) <input type="number" id="recreo-minutos" min="0" max="60"
+              step="1"></label>
+        </div>
+        <fieldset class="days">
+          <legend>Días activos</legend>
+          <div id="dias-list" class="chips"></div>
+        </fieldset>
+        <div class="card-head recreo-head">
+          <h3>Recreos fijos</h3>
+          <button type="button" id="add-recreo" class="btn sm primary" data-act="add-recreo">+ Agregar recreo</button>
+        </div>
+        <p class="help">Bloques reservados solo en los grados elegidos: si una clase los pisa, se marca en rojo. Los
+          huecos sin clase se nombran solos: hasta la duración máxima son «Recreo» y los más largos «Libre» (0 desactiva
+          las etiquetas).</p>
+        <div id="recreos-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Profesores</h2>
+          <button type="button" id="add-profe" class="btn primary" data-act="add-profe">+ Agregar profesor</button>
+        </div>
+        <p class="help">Marcá las franjas en que cada profesor no puede asistir para que el horario avise si lo ubicás
+          ahí.</p>
+        <div id="profes-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-horario" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Horario</h2>
+          <label class="inline">Día <select id="horario-dia"></select></label>
+        </div>
+        <p class="help">Tocá un espacio vacío para cargar una asignatura, o tocá una clase para editarla. El choque se
+          marca en rojo al instante.</p>
+        <div id="conflict-summary" class="summary" role="status" aria-live="polite"></div>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <section id="tab-libres" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Profesores libres por franja</h2>
+        </div>
+        <p class="help">Aparece libre quien no tiene clase ni indisponibilidad que solape con ese bloque.</p>
+        <div id="libres-table" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section id="tab-imprimir" class="panel" role="tabpanel" hidden>
+      <div class="card print-panel">
+        <div class="card-head">
+          <h2>Imprimir</h2>
+          <button type="button" id="btn-print" class="btn primary no-print">Imprimir</button>
+        </div>
+        <div class="row-controls no-print">
+          <label>Vista
+            <select id="print-mode">
+              <option value="division">Por división</option>
+              <option value="profesor">Por profesor</option>
+            </select>
+          </label>
+          <label id="print-target-label">División <select id="print-target"></select></label>
+        </div>
+        <div id="print-content"></div>
+      </div>
+    </section>
+
+    <section id="tab-datos" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2>Datos</h2>
+        <p class="help">El horario se guarda automáticamente en este navegador. Exportá un JSON para respaldarlo o
+          pasarlo a otra computadora.</p>
+        <div class="actions">
+          <button type="button" id="btn-json" class="btn primary">Exportar JSON</button>
+          <label class="btn">Importar JSON<input type="file" id="file-json" accept=".json,application/json"
+              hidden></label>
+          <button type="button" id="btn-csv" class="btn">Exportar CSV</button>
+          <button type="button" id="btn-xlsx" class="btn primary">Descargar planilla modelo (.xlsx)</button>
+          <button type="button" id="btn-import" class="btn primary">Importar Excel / CSV</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editor" class="editor" aria-labelledby="editor-title">
+    <form id="editor-form" method="dialog">
+      <h2 id="editor-title">Nueva clase</h2>
+      <p id="editor-context" class="help"></p>
+      <label>Asignatura <input type="text" id="f-asignatura" maxlength="80" placeholder="Ej. Matemática"
+          required></label>
+      <div class="grid-form">
+        <label>Desde <input type="time" id="f-desde" step="60" required></label>
+        <label>Hasta <input type="time" id="f-hasta" step="60" required></label>
+      </div>
+      <label>Profesor <select id="f-profesor"></select></label>
+      <label>Aula <input type="text" id="f-aula" maxlength="40" placeholder="Ej. Aula 1"></label>
+      <p id="editor-error" class="error" role="alert"></p>
+      <div class="editor-actions">
+        <button type="submit" class="btn primary">Guardar</button>
+        <button type="button" id="f-eliminar" class="btn danger" hidden>Eliminar</button>
+        <button type="button" id="f-cancelar" class="btn">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="import" class="import-dialog" aria-labelledby="import-title">
+    <form id="import-form" method="dialog">
+      <div class="card-head">
+        <h2 id="import-title">Importar Excel / CSV</h2>
+        <button type="button" id="imp-cerrar" class="btn sm">Cerrar</button>
+      </div>
+      <p class="help">El software intenta acomodar el archivo a la planilla modelo (horas, nombres, grados y
+        divisiones). Revisá lo detectado antes de reemplazar todo.</p>
+      <label>Archivo (.xlsx, .xls, .csv, .tsv) <input type="file" id="imp-file"
+          accept=".xlsx,.xls,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></label>
+      <div id="imp-body" hidden>
+        <div class="grid-form imp-opts">
+          <label>Asignatura por defecto <input type="text" id="imp-default-subject" value="Clase"
+              maxlength="80"></label>
+          <label>Palabras a ignorar (separadas por coma) <input type="text" id="imp-ignore"
+              value="Libre, Recreo, Descanso, Sin clase, -, X"></label>
+          <label>Fila de encabezado (0 = automático) <input type="number" id="imp-header-row" min="0" step="1"
+              value="0"></label>
+          <label>Columna de horas (0 = automático) <input type="number" id="imp-time-col" min="0" step="1"
+              value="0"></label>
+        </div>
+        <fieldset class="days">
+          <legend>Días activos (cuando el archivo no indica día)</legend>
+          <div id="imp-dias" class="chips"></div>
+        </fieldset>
+        <h3>Hojas detectadas</h3>
+        <div id="imp-sheets"></div>
+        <div id="imp-summary" class="summary"></div>
+        <h3>Grados, divisiones y aulas</h3>
+        <div class="table-wrap">
+          <table id="imp-div-table"></table>
+        </div>
+        <h3>Profesores detectados</h3>
+        <div class="table-wrap">
+          <table id="imp-prof-table"></table>
+        </div>
+        <h3>Vista previa de clases</h3>
+        <div class="table-wrap">
+          <table id="imp-preview"></table>
+        </div>
+        <p id="imp-error" class="error" role="alert"></p>
+        <div class="editor-actions">
+          <button type="button" id="imp-backup" class="btn">Descargar respaldo JSON</button>
+          <button type="button" id="imp-apply" class="btn primary">Reemplazar todo con lo importado</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="schedule.js"></script>
+  <script src="importer.js"></script>
+  <script src="app.js"></script>
+  <script>
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainTabs = document.getElementById('main-tabs');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainTabs.classList.toggle('is-open');
+
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Cerrar menú' : 'Abrir menú'
+      );
+    });
+
+    mainTabs.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        mainTabs.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menú');
+      });
+    });
+
+  </script>
+</body>
+
+</html>
