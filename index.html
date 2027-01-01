@@ -28,16 +28,17 @@
     </div>
 
     <nav class="tabs" id="main-tabs" role="tablist" aria-label="Secciones">
-      <button type="button" class="tab active" data-tab="config" role="tab" aria-selected="true">Configuración</button>
-      <button type="button" class="tab" data-tab="horario" role="tab" aria-selected="false">Horario</button>
-      <button type="button" class="tab" data-tab="libres" role="tab" aria-selected="false">Profesores libres</button>
-      <button type="button" class="tab" data-tab="imprimir" role="tab" aria-selected="false">Imprimir</button>
-      <button type="button" class="tab" data-tab="datos" role="tab" aria-selected="false">Datos</button>
+      <button type="button" class="tab active" id="tab-config-label" data-tab="config" role="tab" aria-selected="true" aria-controls="tab-config">Configuración</button>
+      <button type="button" class="tab" id="tab-horario-label" data-tab="horario" role="tab" aria-selected="false" aria-controls="tab-horario" tabindex="-1">Horario</button>
+      <button type="button" class="tab" id="tab-libres-label" data-tab="libres" role="tab" aria-selected="false" aria-controls="tab-libres" tabindex="-1">Profesores libres</button>
+      <button type="button" class="tab" id="tab-imprimir-label" data-tab="imprimir" role="tab" aria-selected="false" aria-controls="tab-imprimir" tabindex="-1">Imprimir</button>
+      <button type="button" class="tab" id="tab-datos-label" data-tab="datos" role="tab" aria-selected="false" aria-controls="tab-datos" tabindex="-1">Datos</button>
+      <button type="button" class="tab" id="tab-apariencia-label" data-tab="apariencia" role="tab" aria-selected="false" aria-controls="tab-apariencia" tabindex="-1">Apariencia y accesibilidad</button>
     </nav>
   </header>
 
   <main>
-    <section id="tab-config" class="panel active" role="tabpanel">
+    <section id="tab-config" class="panel active" role="tabpanel" aria-labelledby="tab-config-label">
       <div class="card">
         <div class="card-head">
           <h2>Grados y divisiones</h2>
@@ -82,7 +83,7 @@
       </div>
     </section>
 
-    <section id="tab-horario" class="panel" role="tabpanel" hidden>
+    <section id="tab-horario" class="panel" role="tabpanel" aria-labelledby="tab-horario-label" hidden>
       <div class="card">
         <div class="card-head">
           <h2>Horario</h2>
@@ -95,7 +96,7 @@
       </div>
     </section>
 
-    <section id="tab-libres" class="panel" role="tabpanel" hidden>
+    <section id="tab-libres" class="panel" role="tabpanel" aria-labelledby="tab-libres-label" hidden>
       <div class="card">
         <div class="card-head">
           <h2>Profesores libres por franja</h2>
@@ -105,7 +106,7 @@
       </div>
     </section>
 
-    <section id="tab-imprimir" class="panel" role="tabpanel" hidden>
+    <section id="tab-imprimir" class="panel" role="tabpanel" aria-labelledby="tab-imprimir-label" hidden>
       <div class="card print-panel">
         <div class="card-head">
           <h2>Imprimir</h2>
@@ -124,7 +125,7 @@
       </div>
     </section>
 
-    <section id="tab-datos" class="panel" role="tabpanel" hidden>
+    <section id="tab-datos" class="panel" role="tabpanel" aria-labelledby="tab-datos-label" hidden>
       <div class="card">
         <h2>Datos</h2>
         <p class="help">El horario se guarda automáticamente en este navegador. Exportá un JSON para respaldarlo o
@@ -137,6 +138,92 @@
           <button type="button" id="btn-xlsx" class="btn primary">Descargar planilla modelo (.xlsx)</button>
           <button type="button" id="btn-import" class="btn primary">Importar Excel / CSV</button>
         </div>
+      </div>
+    </section>
+
+    <section id="tab-apariencia" class="panel" role="tabpanel" aria-labelledby="tab-apariencia-label" hidden>
+      <div class="card">
+        <h2>Apariencia y accesibilidad</h2>
+        <p class="help">Personalizá la interfaz de esta computadora. Los cambios se aplican inmediatamente y no
+          afectan los datos del horario.</p>
+        <div id="appearance-status" class="summary" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h2>Identidad institucional</h2>
+        <label>Nombre de la institución
+          <input type="text" id="appearance-name" maxlength="80" placeholder="Nombre de la institución">
+        </label>
+        <div class="appearance-logo">
+          <div>
+            <label>Logo institucional
+              <input type="file" id="appearance-logo" accept="image/png,image/jpeg,image/webp,image/gif">
+            </label>
+            <p class="help">PNG, JPG, WebP o GIF de hasta 2 MB. Se conservará la proporción.</p>
+          </div>
+          <img id="appearance-logo-preview" src="logo.png" alt="Vista previa del logo institucional">
+        </div>
+        <div class="actions">
+          <button type="button" id="appearance-logo-apply" class="btn primary" disabled>Aplicar logo</button>
+          <button type="button" id="appearance-logo-remove" class="btn">Quitar logo personalizado</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Colores y temas</h2>
+        <label>Tema
+          <select id="appearance-theme">
+            <option value="original">Original</option>
+            <option value="azul">Azul tranquilo</option>
+            <option value="violeta">Violeta suave</option>
+            <option value="arena">Arena cálido</option>
+            <option value="custom">Personalizado</option>
+          </select>
+        </label>
+        <div class="appearance-colors">
+          <label>Fondo <input type="color" id="appearance-bg"></label>
+          <label>Texto <input type="color" id="appearance-text"></label>
+          <label>Acento <input type="color" id="appearance-accent"></label>
+        </div>
+        <p id="appearance-color-help" class="help">Los colores personalizados deben mantener un contraste suficiente.</p>
+      </div>
+
+      <div class="card">
+        <h2>Legibilidad</h2>
+        <div class="grid-form">
+          <label>Tamaño de texto
+            <select id="appearance-text-size">
+              <option value="normal">Normal</option>
+              <option value="grande">Grande</option>
+              <option value="muy-grande">Muy grande</option>
+            </select>
+          </label>
+          <label>Tamaño de botones y controles
+            <select id="appearance-control-size">
+              <option value="normal">Normal</option>
+              <option value="grande">Grande</option>
+              <option value="muy-grande">Muy grande</option>
+            </select>
+          </label>
+          <label>Espaciado
+            <select id="appearance-spacing">
+              <option value="normal">Normal</option>
+              <option value="amplio">Amplio</option>
+            </select>
+          </label>
+          <label>Contraste
+            <select id="appearance-contrast">
+              <option value="normal">Normal</option>
+              <option value="alto">Alto contraste</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Restablecer apariencia</h2>
+        <p class="help">Vuelve a usar los colores, tamaños y logo originales. Los datos del horario no se modifican.</p>
+        <button type="button" id="appearance-reset" class="btn danger">Restablecer toda la apariencia</button>
       </div>
     </section>
   </main>
@@ -214,6 +301,7 @@
   <script src="vendor/xlsx.full.min.js"></script>
   <script src="schedule.js"></script>
   <script src="importer.js"></script>
+  <script src="preferences.js"></script>
   <script src="app.js"></script>
   <script>
 

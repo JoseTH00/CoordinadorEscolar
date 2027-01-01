@@ -13,6 +13,7 @@ Abrí `index.html` en el navegador (funciona sin servidor ni instalación). Todo
 5. **Recreos y huecos**: en *Configuración → Jornada y días* se define la `Duración máxima del recreo` (default 10 min; 0 desactiva las etiquetas). Los huecos **sin clase** de hasta ese tiempo se rotulan «Recreo» y los más largos «Libre»; una clase con asignatura nunca pierde su nombre. También se pueden agregar **recreos fijos** con nombre, día, horario y grados (sin grados tildados = todas las divisiones), para escalonar recreos por grado (ej. 1°–4° de 9:00 a 9:10 y 5°–7° de 9:10 a 9:20). Si una clase pisa un recreo fijo, se marca en rojo.
 6. **Responsive**: la interfaz se adapta a celular, tablet y escritorio; en pantallas angostas el timeline y las tablas tienen scroll horizontal interno.
 7. **Datos**: exportá/importá JSON para respaldar o trasladar el horario; exportá CSV para Excel/Google Sheets; descargá la **planilla modelo (.xlsx)** e **importá Excel/CSV**.
+8. **Apariencia y accesibilidad**: configurá el nombre y logo institucional, temas y colores, tamaño de texto y controles, espaciado y alto contraste. Las preferencias se guardan únicamente en el navegador: los ajustes simples usan `localStorage` y el logo personalizado usa `IndexedDB`, separados del horario. Las preferencias no se incluyen en las importaciones/exportaciones JSON.
 
 ## Importar Excel o CSV
 

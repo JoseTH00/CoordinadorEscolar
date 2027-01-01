@@ -273,12 +273,28 @@
       const on = b.dataset.tab === name;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
     });
     document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'tab-' + name; });
     if (name === 'horario') renderHorario();
     if (name === 'libres') renderLibres();
     if (name === 'imprimir') renderPrint();
   }
+
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  document.getElementById('main-tabs').addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const current = tabs.indexOf(event.target.closest('[role="tab"]'));
+    if (current < 0) return;
+    event.preventDefault();
+    let next = current;
+    if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabs.length - 1;
+    tabs[next].focus();
+    showTab(tabs[next].dataset.tab);
+  });
 
   // --- Editor de clase ---
   function openEditor(ctx) {
