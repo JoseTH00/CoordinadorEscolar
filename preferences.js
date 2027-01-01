@@ -28,6 +28,8 @@
     theme: 'original',
     colors: { ...themes.original },
     headerColor: defaultHeaderColors.original,
+    customColors: { ...themes.original },
+    customHeaderColor: defaultHeaderColors.original,
     textSize: 'normal',
     controlSize: 'normal',
     spacing: 'normal',
@@ -60,6 +62,20 @@
       merged.headerColor = validHex(saved.headerColor)
         ? saved.headerColor
         : (defaultHeaderColors[merged.theme] || defaultHeaderColors.original);
+      merged.customColors = {
+        bg: validHex(saved.customColors && saved.customColors.bg)
+          ? saved.customColors.bg : themes.original.bg,
+        text: validHex(saved.customColors && saved.customColors.text)
+          ? saved.customColors.text : themes.original.text,
+        accent: validHex(saved.customColors && saved.customColors.accent)
+          ? saved.customColors.accent : themes.original.accent
+      };
+      merged.customHeaderColor = validHex(saved.customHeaderColor)
+        ? saved.customHeaderColor : defaultHeaderColors.original;
+      if (merged.theme === 'custom') {
+        merged.colors = { ...merged.customColors };
+        merged.headerColor = merged.customHeaderColor;
+      }
       ['textSize', 'controlSize', 'spacing', 'contrast'].forEach(key => {
         if (saved[key] != null) merged[key] = saved[key];
       });
@@ -70,6 +86,7 @@
       if (merged.theme === 'custom' && !validCustomColors(merged.colors)) {
         merged.theme = 'original';
         merged.colors = { ...themes.original };
+        merged.headerColor = defaultHeaderColors.original;
       }
       return merged;
     } catch (_) {
@@ -318,6 +335,13 @@
         document.getElementById('appearance-text').value = preferences.colors.text;
         document.getElementById('appearance-accent').value = preferences.colors.accent;
         document.getElementById('appearance-header').value = preferences.headerColor;
+      } else {
+        preferences.colors = { ...preferences.customColors };
+        preferences.headerColor = preferences.customHeaderColor;
+        document.getElementById('appearance-bg').value = preferences.colors.bg;
+        document.getElementById('appearance-text').value = preferences.colors.text;
+        document.getElementById('appearance-accent').value = preferences.colors.accent;
+        document.getElementById('appearance-header').value = preferences.headerColor;
       }
       applyPreferences();
       savePreferences();
@@ -334,6 +358,7 @@
         }
         preferences.theme = 'custom';
         preferences.colors = next;
+        preferences.customColors = { ...next };
         document.getElementById('appearance-theme').value = 'custom';
         applyPreferences();
         savePreferences();
@@ -349,6 +374,7 @@
         return;
       }
       preferences.headerColor = next;
+      preferences.customHeaderColor = next;
       applyPreferences();
       savePreferences();
       setStatus('Color del encabezado aplicado.', 'ok');

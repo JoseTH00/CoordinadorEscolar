@@ -281,6 +281,28 @@ html[data-spacing="amplio"] {
   padding: .2rem;
   cursor: pointer;
 }
+.manual-intro {
+  border-left: 5px solid var(--accent);
+}
+.manual-intro h2 {
+  color: var(--primary);
+}
+#tab-manual h3 {
+  margin: 1.25rem 0 .35rem;
+  color: var(--primary);
+  font-size: 1rem;
+}
+#tab-manual p,
+#tab-manual li {
+  max-width: 78ch;
+}
+#tab-manual ul,
+#tab-manual ol {
+  padding-left: 1.35rem;
+}
+#tab-manual li {
+  margin: .35rem 0;
+}
 html[data-control-size="grande"] .btn,
 html[data-control-size="grande"] .tab,
 html[data-control-size="grande"] .chip,

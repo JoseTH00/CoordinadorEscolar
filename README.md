@@ -2,18 +2,107 @@
 
 Coordinador de horarios para escuelas: armá el horario por grado/división y detectá al instante si un profesor, un aula o una división quedan en dos lugares al mismo tiempo.
 
-## Uso
+## Manual de usuario
 
-Abrí `index.html` en el navegador (funciona sin servidor ni instalación). Todo se guarda automáticamente en el `localStorage` de ese navegador.
+Abrí `index.html` en el navegador; funciona sin servidor ni instalación. Todo el horario se guarda automáticamente en `localStorage` de ese navegador. Las preferencias visuales se guardan por separado y tampoco se incluyen en los archivos JSON del horario.
 
-1. **Configuración**: agregá/quitá grados y divisiones con los nombres que use tu escuela, el aula por defecto de cada división, la jornada (`desde`–`hasta`), el tamaño de bloque, los días activos y los profesores con sus indisponibilidades.
-2. **Horario**: elegí el día y tocá un espacio vacío para cargar una asignatura con su rango horario (minutos libres), profesor y aula. Los choques se pintan en rojo y se detallan arriba.
-3. **Profesores libres**: matriz día × franja con quién puede cubrir una ausencia.
-4. **Imprimir**: vista por división o por profesor, en A4 horizontal (los recreos fijos aparecen como fila reservada en la vista por división).
-5. **Recreos y huecos**: en *Configuración → Jornada y días* se define la `Duración máxima del recreo` (default 10 min; 0 desactiva las etiquetas). Los huecos **sin clase** de hasta ese tiempo se rotulan «Recreo» y los más largos «Libre»; una clase con asignatura nunca pierde su nombre. También se pueden agregar **recreos fijos** con nombre, día, horario y grados (sin grados tildados = todas las divisiones), para escalonar recreos por grado (ej. 1°–4° de 9:00 a 9:10 y 5°–7° de 9:10 a 9:20). Si una clase pisa un recreo fijo, se marca en rojo.
-6. **Responsive**: la interfaz se adapta a celular, tablet y escritorio; en pantallas angostas el timeline y las tablas tienen scroll horizontal interno.
-7. **Datos**: exportá/importá JSON para respaldar o trasladar el horario; exportá CSV para Excel/Google Sheets; descargá la **planilla modelo (.xlsx)** e **importá Excel/CSV**.
-8. **Apariencia y accesibilidad**: configurá el nombre y logo institucional, temas y colores, tamaño de texto y controles, espaciado y alto contraste. Las preferencias se guardan únicamente en el navegador: los ajustes simples usan `localStorage` y el logo personalizado usa `IndexedDB`, separados del horario. Las preferencias no se incluyen en las importaciones/exportaciones JSON.
+### 1. Configuración
+
+#### Grados y divisiones
+
+- En **Configuración → Grados y divisiones**, usá **Agregar grado**.
+- Dentro de cada grado podés usar **+ División**.
+- Escribí el nombre del grado, el nombre de la división y el aula por defecto.
+- Los botones con `−` eliminan el elemento. Si tiene clases asociadas, el sistema pide confirmación.
+- Al cambiar el aula por defecto, se actualizan las clases existentes que todavía tenían esa aula anterior.
+
+#### Jornada y días
+
+- Configurá jornada desde/hasta y el tamaño de bloque en minutos.
+- Marcá los días activos; debe quedar al menos uno.
+- **Duración máxima del recreo** controla las etiquetas automáticas de huecos sin clase:
+  - hasta ese tiempo se muestra «Recreo»;
+  - más tiempo se muestra «Libre»;
+  - `0` desactiva esas etiquetas.
+
+#### Recreos fijos
+
+- Usá **Agregar recreo** para reservar nombre, día, horario y grados.
+- Si no marcás grados, aplica a todas las divisiones.
+- Si marcás grados, solo reserva esos grados.
+- Una clase que pisa un recreo fijo se marca como choque.
+
+#### Profesores
+
+- Agregá profesores y su nombre.
+- En **+ Indisponibilidad**, indicá día, desde y hasta.
+- Una clase dentro de una indisponibilidad se marca como choque.
+
+### 2. Crear y editar clases
+
+1. Entrá a **Horario** y elegí el día.
+2. Hacé clic en un espacio vacío de una división.
+3. Completá asignatura, desde, hasta, profesor y aula.
+4. Usá **Guardar**.
+5. Hacé clic sobre una clase existente para editarla.
+6. Desde el editor podés eliminarla después de confirmar.
+
+La asignatura no puede quedar vacía, la hora de fin debe ser posterior al inicio y el rango debe quedar dentro de la jornada.
+
+### 3. Choques
+
+El resumen superior avisa por:
+
+- dos asignaturas de una división al mismo tiempo;
+- un profesor asignado a dos divisiones al mismo tiempo;
+- una misma aula usada simultáneamente;
+- clase dentro de una indisponibilidad;
+- clase que pisa un recreo fijo.
+
+Los intervalos son semiabiertos: una clase que termina a las 9:00 no choca con otra que empieza a las 9:00.
+
+### 4. Profesores libres
+
+**Profesores libres** muestra, para cada día y franja, quién no tiene clase ni indisponibilidad que se superponga.
+
+### 5. Imprimir
+
+En **Imprimir**, elegí vista por división o por profesor y luego el destino. Usá **Imprimir** para A4 horizontal. Se ocultan controles innecesarios y se mantiene el formato de horarios independiente de los temas visuales.
+
+### 6. Datos y respaldos
+
+- **Exportar JSON:** descarga el horario completo para respaldarlo o trasladarlo.
+- **Importar JSON:** reemplaza el horario actual después de confirmar. No reemplaza logo ni preferencias visuales.
+- **Exportar CSV:** genera día, división, asignatura, desde, hasta, profesor y aula.
+- **Descargar planilla modelo:** descarga un .xlsx listo para completar.
+- **Importar Excel / CSV:** admite .xlsx, `.xls`, `.csv` y `.tsv`.
+
+El importador reconoce tablas y grillas, detecta hojas y campos, permite corregir nombres y ajustes, muestra vista previa y choques y descarga un respaldo del horario actual antes de reemplazarlo. Revisá siempre el resultado antes de aplicar.
+
+### 7. Apariencia y accesibilidad
+
+- Cambiá el nombre institucional.
+- Subí PNG, JPG, WebP o GIF de hasta 15 MB. La imagen se optimiza a máximo 512×512 px sin deformarla y se muestra como vista previa antes de aplicar.
+- Elegí entre Original, Azul tranquilo, Violeta suave, Arena cálido, Modo oscuro y Personalizado.
+- Personalizá fondo, texto, acento y encabezado.
+- Personalizado conserva sus últimos colores al cambiar a otro tema y volver.
+- Ajustá texto, controles, espaciado y contraste.
+- **Restablecer toda la apariencia** vuelve al estado original sin modificar el horario.
+
+Las preferencias simples usan `localStorage` y el logo usa IndexedDB. No se mezclan con el estado escolar.
+
+### 8. Uso en celular y teclado
+
+- En celular se usa el menú hamburguesa.
+- Las tablas y el timeline tienen desplazamiento horizontal.
+- En computadora, la navegación de pestañas se puede recorrer con flechas izquierda/derecha, Inicio y Fin.
+
+### 9. Recomendaciones
+
+- Hacé respaldos JSON antes de reemplazar datos.
+- Borrar los datos del sitio puede eliminar horarios y apariencia.
+- Para usar el mismo horario en otra computadora, exportalo JSON e importalo allí.
+- Revisá siempre la vista previa del importador antes de aplicar cambios.
 
 ## Importar Excel o CSV
 

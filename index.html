@@ -34,6 +34,7 @@
       <button type="button" class="tab" id="tab-imprimir-label" data-tab="imprimir" role="tab" aria-selected="false" aria-controls="tab-imprimir" tabindex="-1">Imprimir</button>
       <button type="button" class="tab" id="tab-datos-label" data-tab="datos" role="tab" aria-selected="false" aria-controls="tab-datos" tabindex="-1">Datos</button>
       <button type="button" class="tab" id="tab-apariencia-label" data-tab="apariencia" role="tab" aria-selected="false" aria-controls="tab-apariencia" tabindex="-1">Apariencia y accesibilidad</button>
+      <button type="button" class="tab" id="tab-manual-label" data-tab="manual" role="tab" aria-selected="false" aria-controls="tab-manual" tabindex="-1">Manual de usuario</button>
     </nav>
   </header>
 
@@ -227,6 +228,112 @@
         <h2>Restablecer apariencia</h2>
         <p class="help">Vuelve a usar los colores, tamaños y logo originales. Los datos del horario no se modifican.</p>
         <button type="button" id="appearance-reset" class="btn danger">Restablecer toda la apariencia</button>
+      </div>
+    </section>
+
+    <section id="tab-manual" class="panel" role="tabpanel" aria-labelledby="tab-manual-label" hidden>
+      <div class="card manual-intro">
+        <h2>Manual de usuario</h2>
+        <p class="help">Guía para configurar, cargar, revisar, imprimir y respaldar el horario escolar.</p>
+      </div>
+
+      <div class="card">
+        <h2>1. Configuración</h2>
+        <h3>Grados y divisiones</h3>
+        <p>Usá <strong>Agregar grado</strong> y luego <strong>+ División</strong>. Escribí los nombres que usa tu institución
+          y el aula por defecto. Cambiar el aula por defecto actualiza las clases que todavía tenían esa aula anterior.</p>
+        <h3>Jornada y días</h3>
+        <ul>
+          <li>Configurá la hora de inicio y fin de la jornada.</li>
+          <li>Elegí el tamaño de bloque.</li>
+          <li>Marcá los días activos; debe haber al menos uno.</li>
+          <li>La duración máxima del recreo clasifica huecos: hasta ese tiempo se muestran como “Recreo” y los más largos como
+            “Libre”. Con 0 se desactivan esas etiquetas automáticas.</li>
+        </ul>
+        <h3>Recreos fijos</h3>
+        <p>Con <strong>Agregar recreo</strong> reservás nombre, día y horario. Sin grados marcados aplica a todas las
+          divisiones; con grados marcados solo a esos grados. Una clase que pisa ese recreo se marca como choque.</p>
+        <h3>Profesores</h3>
+        <p>Agregá profesores y sus indisponibilidades indicando día, desde y hasta. Una clase asignada dentro de una
+          indisponibilidad se marca como conflicto.</p>
+      </div>
+
+      <div class="card">
+        <h2>2. Crear y editar clases</h2>
+        <ol>
+          <li>Entrá a <strong>Horario</strong> y elegí el día.</li>
+          <li>Hacé clic en un espacio vacío de una división.</li>
+          <li>Completá asignatura, horario, profesor y aula.</li>
+          <li>Usá <strong>Guardar</strong>. Para editar, hacé clic sobre una clase.</li>
+          <li>Desde el editor también podés eliminar una clase después de confirmar.</li>
+        </ol>
+        <p>La asignatura es obligatoria, la hora de fin debe ser posterior al inicio y el rango debe estar dentro de la jornada.</p>
+      </div>
+
+      <div class="card">
+        <h2>3. Choques y profesores libres</h2>
+        <p>El resumen de <strong>Horario</strong> avisa por:</p>
+        <ul>
+          <li>dos asignaturas de una división al mismo tiempo;</li>
+          <li>un profesor asignado a dos divisiones simultáneamente;</li>
+          <li>una misma aula usada simultáneamente;</li>
+          <li>clases dentro de una indisponibilidad;</li>
+          <li>clases que pisan recreos fijos.</li>
+        </ul>
+        <p>Los intervalos son semiabiertos: una clase que termina a las 9:00 no choca con otra que empieza a las 9:00.</p>
+        <p><strong>Profesores libres</strong> muestra quién no tiene clase ni indisponibilidad que se superponga con cada
+          franja.</p>
+      </div>
+
+      <div class="card">
+        <h2>4. Imprimir</h2>
+        <ol>
+          <li>Entrá a <strong>Imprimir</strong>.</li>
+          <li>Elegí vista por división o por profesor.</li>
+          <li>Elegí la división o el profesor.</li>
+          <li>Usá <strong>Imprimir</strong>. Se usa A4 horizontal y se ocultan controles innecesarios.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>5. Datos y respaldos</h2>
+        <ul>
+          <li><strong>Exportar JSON:</strong> descarga el horario completo para respaldarlo o trasladarlo.</li>
+          <li><strong>Importar JSON:</strong> reemplaza el horario actual después de confirmar. No reemplaza apariencia ni logo.</li>
+          <li><strong>Exportar CSV:</strong> genera una tabla para Excel o Google Sheets.</li>
+          <li><strong>Descargar planilla modelo:</strong> obtiene un .xlsx listo para completar.</li>
+          <li><strong>Importar Excel / CSV:</strong> admite .xlsx, .xls, .csv y .tsv. Reconoce tablas y grillas, permite
+            seleccionar hojas, corregir datos y revisar un resumen antes de reemplazar todo.</li>
+        </ul>
+        <p>Antes de importar, el sistema ofrece descargar un respaldo del horario actual. Revisá siempre la vista previa y
+          los choques detectados.</p>
+      </div>
+
+      <div class="card">
+        <h2>6. Apariencia y accesibilidad</h2>
+        <ul>
+          <li>Cambiá el nombre institucional y el logo; el logo se reduce a máximo 512×512 px sin deformarlo.</li>
+          <li>Elegí temas Original, Azul tranquilo, Violeta suave, Arena cálido, Modo oscuro o Personalizado.</li>
+          <li>Personalizá fondo, texto, acento y encabezado. Personalizado conserva sus últimos valores al cambiar de tema.</li>
+          <li>Ajustá texto, controles, espaciado y contraste.</li>
+          <li>Usá <strong>Restablecer toda la apariencia</strong> para volver al estado original sin modificar el horario.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>7. Celular y teclado</h2>
+        <p>En celulares se usa el menú hamburguesa. Las tablas y el timeline pueden desplazarse horizontalmente. En
+          computadora se puede recorrer las pestañas con flechas izquierda/derecha, Inicio y Fin.</p>
+      </div>
+
+      <div class="card">
+        <h2>8. Recomendaciones</h2>
+        <ul>
+          <li>Hacé respaldos JSON antes de reemplazar datos.</li>
+          <li>Borrar los datos del sitio también puede eliminar horarios y apariencia.</li>
+          <li>Las preferencias visuales no se incluyen en los archivos JSON del horario.</li>
+          <li>Revisá siempre el resultado del importador antes de aplicarlo.</li>
+        </ul>
       </div>
     </section>
   </main>
