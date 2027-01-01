@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coordinador Escolar · Horario sin choques</title>
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f7b4f'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' font-family='sans-serif' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317365D'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='20' font-family='sans-serif' fill='white'%3EH%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -165,7 +165,7 @@
           <img id="appearance-logo-preview" src="logo.png" alt="Vista previa del logo institucional">
         </div>
         <div class="actions">
-          <button type="button" id="appearance-logo-apply" class="btn primary" disabled>Aplicar logo</button>
+          <button type="button" id="appearance-logo-apply" class="btn success" disabled>Aplicar logo</button>
           <button type="button" id="appearance-logo-remove" class="btn">Quitar logo personalizado</button>
         </div>
       </div>
@@ -186,6 +186,7 @@
           <label>Fondo <input type="color" id="appearance-bg"></label>
           <label>Texto <input type="color" id="appearance-text"></label>
           <label>Acento <input type="color" id="appearance-accent"></label>
+          <label>Encabezado <input type="color" id="appearance-header"></label>
         </div>
         <p id="appearance-color-help" class="help">Los colores personalizados deben mantener un contraste suficiente.</p>
       </div>
@@ -244,7 +245,7 @@
       <label>Aula <input type="text" id="f-aula" maxlength="40" placeholder="Ej. Aula 1"></label>
       <p id="editor-error" class="error" role="alert"></p>
       <div class="editor-actions">
-        <button type="submit" class="btn primary">Guardar</button>
+        <button type="submit" class="btn success">Guardar</button>
         <button type="button" id="f-eliminar" class="btn danger" hidden>Eliminar</button>
         <button type="button" id="f-cancelar" class="btn">Cancelar</button>
       </div>
@@ -294,7 +295,7 @@
         <p id="imp-error" class="error" role="alert"></p>
         <div class="editor-actions">
           <button type="button" id="imp-backup" class="btn">Descargar respaldo JSON</button>
-          <button type="button" id="imp-apply" class="btn primary">Reemplazar todo con lo importado</button>
+          <button type="button" id="imp-apply" class="btn success">Reemplazar todo con lo importado</button>
         </div>
       </div>
     </form>

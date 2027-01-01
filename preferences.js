@@ -9,17 +9,25 @@
   const ORIGINAL_NAME = 'Coordinador Escolar';
 
   const themes = {
-    original: { bg: '#F4F7F4', text: '#252B27', accent: '#087C45' },
+    original: { bg: '#F3F5F7', text: '#17365D', accent: '#16866A' },
     azul: { bg: '#F2F6FA', text: '#17324D', accent: '#1769AA' },
     violeta: { bg: '#F7F3FA', text: '#34233B', accent: '#704B86' },
     arena: { bg: '#FBF7EF', text: '#3D3024', accent: '#9A5A20' },
-    oscuro: { bg: '#121914', text: '#F1F5F2', accent: '#35C77A' }
+    oscuro: { bg: '#0E1722', text: '#F3F7FB', accent: '#54D1A8' }
+  };
+  const defaultHeaderColors = {
+    original: '#17365D',
+    azul: '#17365D',
+    violeta: '#34233B',
+    arena: '#3D3024',
+    oscuro: '#10263D'
   };
 
   const defaults = {
     institutionName: '',
     theme: 'original',
     colors: { ...themes.original },
+    headerColor: defaultHeaderColors.original,
     textSize: 'normal',
     controlSize: 'normal',
     spacing: 'normal',
@@ -40,11 +48,18 @@
         ? saved.institutionName.slice(0, 80) : '';
       merged.theme = Object.prototype.hasOwnProperty.call(themes, saved.theme) || saved.theme === 'custom'
         ? saved.theme : 'original';
+      if (saved.theme === 'original') {
+        merged.colors = { ...themes.original };
+      }
       merged.colors = {
         bg: validHex(saved.colors && saved.colors.bg) ? saved.colors.bg : themes.original.bg,
         text: validHex(saved.colors && saved.colors.text) ? saved.colors.text : themes.original.text,
         accent: validHex(saved.colors && saved.colors.accent) ? saved.colors.accent : themes.original.accent
       };
+      if (saved.theme === 'original') merged.colors = { ...themes.original };
+      merged.headerColor = validHex(saved.headerColor)
+        ? saved.headerColor
+        : (defaultHeaderColors[merged.theme] || defaultHeaderColors.original);
       ['textSize', 'controlSize', 'spacing', 'contrast'].forEach(key => {
         if (saved[key] != null) merged[key] = saved[key];
       });
@@ -140,10 +155,13 @@
     root.style.setProperty('--green', colors.accent);
     root.style.setProperty('--greenbg', tint(colors.accent, 0.88));
     root.style.setProperty('--white', preferences.theme === 'oscuro' && preferences.contrast !== 'alto'
-      ? '#1B2520' : '#FFFFFF');
-    root.style.setProperty('--topbar', shade(colors.accent, 0.18));
+      ? '#172334' : '#FFFFFF');
+    root.style.setProperty('--surface', preferences.theme === 'oscuro' && preferences.contrast !== 'alto'
+      ? '#172334' : '#FFFFFF');
+    root.style.setProperty('--topbar', preferences.headerColor);
     root.style.setProperty('--topbar-text', '#FFFFFF');
-    root.style.setProperty('--focus', colors.accent);
+    root.style.setProperty('--focus', preferences.theme === 'oscuro'
+      ? '#54D1A8' : '#16866A');
 
     const name = preferences.institutionName.trim() || ORIGINAL_NAME;
     const heading = document.querySelector('.brand h1');
@@ -164,6 +182,7 @@
     document.getElementById('appearance-bg').value = preferences.colors.bg;
     document.getElementById('appearance-text').value = preferences.colors.text;
     document.getElementById('appearance-accent').value = preferences.colors.accent;
+    document.getElementById('appearance-header').value = preferences.headerColor;
     document.getElementById('appearance-text-size').value = preferences.textSize;
     document.getElementById('appearance-control-size').value = preferences.controlSize;
     document.getElementById('appearance-spacing').value = preferences.spacing;
@@ -294,9 +313,11 @@
       preferences.theme = event.target.value;
       if (preferences.theme !== 'custom') {
         preferences.colors = { ...themes[preferences.theme] };
+        preferences.headerColor = defaultHeaderColors[preferences.theme] || defaultHeaderColors.original;
         document.getElementById('appearance-bg').value = preferences.colors.bg;
         document.getElementById('appearance-text').value = preferences.colors.text;
         document.getElementById('appearance-accent').value = preferences.colors.accent;
+        document.getElementById('appearance-header').value = preferences.headerColor;
       }
       applyPreferences();
       savePreferences();
@@ -318,6 +339,19 @@
         savePreferences();
         setStatus('Colores personalizados aplicados.', 'ok');
       });
+    });
+
+    document.getElementById('appearance-header').addEventListener('input', event => {
+      const next = event.target.value;
+      if (contrastRatio('#FFFFFF', next) < 4.5) {
+        event.target.value = preferences.headerColor;
+        setStatus('El color del encabezado necesita contrastar al menos 4.5:1 con el texto blanco.', 'bad');
+        return;
+      }
+      preferences.headerColor = next;
+      applyPreferences();
+      savePreferences();
+      setStatus('Color del encabezado aplicado.', 'ok');
     });
 
     const selectBindings = [
