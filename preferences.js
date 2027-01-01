@@ -12,7 +12,8 @@
     original: { bg: '#F4F7F4', text: '#252B27', accent: '#087C45' },
     azul: { bg: '#F2F6FA', text: '#17324D', accent: '#1769AA' },
     violeta: { bg: '#F7F3FA', text: '#34233B', accent: '#704B86' },
-    arena: { bg: '#FBF7EF', text: '#3D3024', accent: '#9A5A20' }
+    arena: { bg: '#FBF7EF', text: '#3D3024', accent: '#9A5A20' },
+    oscuro: { bg: '#121914', text: '#F1F5F2', accent: '#35C77A' }
   };
 
   const defaults = {
@@ -51,7 +52,7 @@
       if (!['normal', 'grande', 'muy-grande'].includes(merged.controlSize)) merged.controlSize = 'normal';
       if (!['normal', 'amplio'].includes(merged.spacing)) merged.spacing = 'normal';
       if (!['normal', 'alto'].includes(merged.contrast)) merged.contrast = 'normal';
-      if (!validCustomColors(merged.colors)) {
+      if (merged.theme === 'custom' && !validCustomColors(merged.colors)) {
         merged.theme = 'original';
         merged.colors = { ...themes.original };
       }
@@ -127,6 +128,7 @@
     root.dataset.controlSize = preferences.controlSize;
     root.dataset.spacing = preferences.spacing;
     root.dataset.contrast = preferences.contrast;
+    root.dataset.theme = preferences.theme;
 
     const colors = preferences.contrast === 'alto'
       ? { bg: '#FFFFFF', text: '#000000', accent: '#005A32' }
@@ -137,6 +139,8 @@
     root.style.setProperty('--line', tint(colors.text, 0.78));
     root.style.setProperty('--green', colors.accent);
     root.style.setProperty('--greenbg', tint(colors.accent, 0.88));
+    root.style.setProperty('--white', preferences.theme === 'oscuro' && preferences.contrast !== 'alto'
+      ? '#1B2520' : '#FFFFFF');
     root.style.setProperty('--topbar', shade(colors.accent, 0.18));
     root.style.setProperty('--topbar-text', '#FFFFFF');
     root.style.setProperty('--focus', colors.accent);

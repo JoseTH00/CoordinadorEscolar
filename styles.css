@@ -266,6 +266,39 @@ html[data-contrast="alto"] .menu-toggle {
   border-width: 2px;
 }
 
+html[data-theme="oscuro"] {
+  color-scheme: dark;
+}
+html[data-theme="oscuro"] .grado,
+html[data-theme="oscuro"] .profe,
+html[data-theme="oscuro"] .recreo-row,
+html[data-theme="oscuro"] .tl-hueco.auto-libre,
+html[data-theme="oscuro"] .chip {
+  background: #17211B;
+}
+html[data-theme="oscuro"] .tl-recreo,
+html[data-theme="oscuro"] .tl-hueco.auto-recreo,
+html[data-theme="oscuro"] .print-recreo td {
+  background: #3A2C18;
+  color: #FFDFA8;
+  border-color: #A86F2B;
+}
+html[data-theme="oscuro"] .tl-clase {
+  background: #173526;
+  border-color: #2F7552;
+}
+html[data-theme="oscuro"] .tl-clase span {
+  color: #C7D4CC;
+}
+html[data-theme="oscuro"] .tl-clase.bad {
+  background: #4A2027;
+  border-color: #FF7B88;
+  color: #FFE2E6;
+}
+html[data-theme="oscuro"] .tl-clase.bad span {
+  color: #FFE2E6;
+}
+
 @media (max-width: 720px) {
   main { padding: clamp(.6rem, 3vw, 1.25rem); }
   .card { padding: clamp(.8rem, 3vw, 1.25rem); }
