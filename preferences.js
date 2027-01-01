@@ -27,6 +27,8 @@
 
   let preferences = loadPreferences();
   let pendingLogo = null;
+  const MAX_LOGO_SOURCE_SIZE = 15 * 1024 * 1024;
+  const LOGO_OUTPUT_SIZE = 512;
 
   function loadPreferences() {
     try {
@@ -232,6 +234,51 @@
     if (headerLogo) headerLogo.src = ORIGINAL_LOGO;
   }
 
+  function loadImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(image);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error('No se pudo leer la imagen'));
+      };
+      image.src = url;
+    });
+  }
+
+  function canvasBlob(canvas, type) {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (blob) resolve(blob);
+        else reject(new Error('No se pudo optimizar la imagen'));
+      }, type, 0.88);
+    });
+  }
+
+  async function optimizeLogo(file) {
+    const image = await loadImage(file);
+    const scale = Math.min(1, LOGO_OUTPUT_SIZE / Math.max(image.naturalWidth, image.naturalHeight));
+    const width = Math.max(1, Math.round(image.naturalWidth * scale));
+    const height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('No se pudo preparar la imagen');
+    context.clearRect(0, 0, width, height);
+    context.drawImage(image, 0, 0, width, height);
+
+    try {
+      return await canvasBlob(canvas, 'image/webp');
+    } catch (_) {
+      return canvasBlob(canvas, 'image/png');
+    }
+  }
+
   function bindControls() {
     document.getElementById('appearance-name').addEventListener('input', event => {
       preferences.institutionName = event.target.value.slice(0, 80);
@@ -284,24 +331,33 @@
       });
     });
 
-    document.getElementById('appearance-logo').addEventListener('change', event => {
+    document.getElementById('appearance-logo').addEventListener('change', async event => {
       const file = event.target.files[0];
       pendingLogo = null;
       const applyButton = document.getElementById('appearance-logo-apply');
       applyButton.disabled = true;
       if (!file) return;
-      if (!file.type.startsWith('image/') || file.size > 2 * 1024 * 1024) {
-        setStatus('Elegí una imagen válida de hasta 2 MB.', 'bad');
+      if (!file.type.startsWith('image/') || file.size > MAX_LOGO_SOURCE_SIZE) {
+        setStatus('Elegí una imagen válida de hasta 15 MB.', 'bad');
         event.target.value = '';
         return;
       }
-      const preview = document.getElementById('appearance-logo-preview');
-      if (preview._objectUrl) URL.revokeObjectURL(preview._objectUrl);
-      preview._objectUrl = URL.createObjectURL(file);
-      preview.src = preview._objectUrl;
-      pendingLogo = file;
-      applyButton.disabled = false;
-      setStatus('Vista previa lista. Aplicá el logo para guardarlo.', '');
+
+      setStatus('Ajustando la imagen automáticamente…', '');
+      try {
+        const optimized = await optimizeLogo(file);
+        const preview = document.getElementById('appearance-logo-preview');
+        if (preview._objectUrl) URL.revokeObjectURL(preview._objectUrl);
+        preview._objectUrl = URL.createObjectURL(optimized);
+        preview.src = preview._objectUrl;
+        pendingLogo = optimized;
+        applyButton.disabled = false;
+        setStatus('Imagen ajustada y lista para aplicar.', 'ok');
+      } catch (error) {
+        setStatus('No se pudo ajustar esa imagen. Probá con otra PNG, JPG, WebP o GIF.', 'bad');
+        console.warn('No se pudo optimizar el logo', error);
+        event.target.value = '';
+      }
     });
 
     document.getElementById('appearance-logo-apply').addEventListener('click', async () => {
