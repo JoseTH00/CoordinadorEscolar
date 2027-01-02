@@ -365,8 +365,14 @@
     renderAllViews();
   });
 
-  $('f-eliminar').addEventListener('click', () => {
-    if (!confirm('¿Eliminar esta clase?')) return;
+  $('f-eliminar').addEventListener('click', async () => {
+    if (!(await Notifications.confirm({
+      title: 'Eliminar clase',
+      text: '¿Estás seguro de que querés eliminar esta clase?',
+      okLabel: 'Eliminar',
+      cancelLabel: 'Cancelar',
+      destructive: true
+    }))) return;
     state.clases = state.clases.filter(c => c.id !== editorCtx.claseId);
     save();
     $('editor').close();
@@ -401,7 +407,7 @@
     if (p) { p.nombre = e.target.value; save(); }
   });
 
-  $('profes-list').addEventListener('change', e => {
+  $('profes-list').addEventListener('change', async e => {
     const row = e.target.closest('[data-ind]'), card = e.target.closest('[data-profe]');
     if (!row || !card) return;
     const p = state.profesores.find(x => x.id === card.dataset.profe);
@@ -414,7 +420,7 @@
     if (!field) return;
     const candidato = Object.assign({}, ind, { [field]: e.target.value });
     if (S.min(candidato.desde) >= S.min(candidato.hasta)) {
-      alert('La hora de fin debe ser posterior al inicio.');
+      await Notifications.error('Horario inválido', 'La hora de fin debe ser posterior al inicio.');
       return renderProfes();
     }
     ind[field] = e.target.value;
@@ -423,22 +429,22 @@
   });
 
   ['jornada-desde', 'jornada-hasta', 'jornada-bloque'].forEach(id => {
-    $(id).addEventListener('change', () => {
+    $(id).addEventListener('change', async () => {
       const desde = $('jornada-desde').value;
       const hasta = $('jornada-hasta').value;
       const bloque = Number($('jornada-bloque').value);
       if (S.min(desde) >= S.min(hasta)) {
-        alert('La jornada hasta debe ser posterior al desde.');
+        await Notifications.error('Jornada inválida', 'La jornada hasta debe ser posterior al desde.');
         return renderJornada();
       }
       if (!Number.isFinite(bloque) || bloque < 5 || bloque > 240) {
-        alert('El bloque debe estar entre 5 y 240 minutos.');
+        await Notifications.error('Bloque inválido', 'El bloque debe estar entre 5 y 240 minutos.');
         return renderJornada();
       }
       const fuera = state.clases.some(c =>
         S.min(c.desde) < S.min(desde) || S.min(c.hasta) > S.min(hasta));
       if (fuera) {
-        alert('Hay clases fuera de la nueva jornada. Ajustalas primero.');
+        await Notifications.error('Clases fuera de jornada', 'Hay clases fuera de la nueva jornada. Ajustalas primero.');
         return renderJornada();
       }
       state.jornada = { desde, hasta, bloque };
@@ -447,10 +453,10 @@
     });
   });
 
-  $('recreo-minutos').addEventListener('change', () => {
+  $('recreo-minutos').addEventListener('change', async () => {
     const n = Number($('recreo-minutos').value);
     if (!Number.isInteger(n) || n < 0 || n > 60) {
-      alert('La duración máxima del recreo debe estar entre 0 y 60 minutos.');
+      await Notifications.error('Recreo inválido', 'La duración máxima del recreo debe estar entre 0 y 60 minutos.');
       return renderJornada();
     }
     state.recreoMinutos = n;
@@ -464,7 +470,7 @@
     if (r) { r.nombre = e.target.value; save(); renderAllViews(); }
   });
 
-  $('recreos-list').addEventListener('change', e => {
+  $('recreos-list').addEventListener('change', async e => {
     const row = e.target.closest('[data-recreo]');
     if (!row) return;
     const r = state.recreos.find(x => x.id === row.dataset.recreo);
@@ -477,7 +483,7 @@
     } else if (e.target.classList.contains('r-desde') || e.target.classList.contains('r-hasta')) {
       const candidato = { desde: row.querySelector('.r-desde').value, hasta: row.querySelector('.r-hasta').value };
       if (S.min(candidato.desde) >= S.min(candidato.hasta)) {
-        alert('La hora de fin debe ser posterior al inicio.');
+        await Notifications.error('Horario inválido', 'La hora de fin debe ser posterior al inicio.');
         return renderRecreos();
       }
       r.desde = candidato.desde;
@@ -487,10 +493,10 @@
     renderAllViews();
   });
 
-  $('dias-list').addEventListener('change', () => {
+  $('dias-list').addEventListener('change', async () => {
     const elegidos = new Set(Array.from($('dias-list').querySelectorAll('input:checked'), i => i.value));
     if (!elegidos.size) {
-      alert('Elegí al menos un día activo.');
+      await Notifications.error('Días activos', 'Elegí al menos un día activo.');
       return renderDias();
     }
     state.dias = S.DIAS.filter(d => elegidos.has(d));
@@ -499,7 +505,7 @@
     renderAllViews();
   });
 
-  document.addEventListener('click', e => {
+  document.addEventListener('click', async e => {
     const tab = e.target.closest('[data-tab]');
     if (tab) return showTab(tab.dataset.tab);
     const act = e.target.closest('[data-act]');
@@ -513,7 +519,13 @@
       const g = state.grados.find(x => x.id === act.dataset.grado);
       const ids = new Set((g.divisiones || []).map(d => d.id));
       const n = state.clases.filter(c => ids.has(c.divisionId)).length;
-      if (n && !confirm(`Este grado tiene ${n} clases. ¿Eliminarlo junto con sus clases?`)) return;
+      if (n && !(await Notifications.confirm({
+        title: 'Eliminar grado',
+        text: `Este grado tiene ${n} clases. ¿Eliminarlo junto con sus clases?`,
+        okLabel: 'Eliminar grado',
+        cancelLabel: 'Cancelar',
+        destructive: true
+      }))) return;
       state.grados = state.grados.filter(x => x.id !== g.id);
       state.clases = state.clases.filter(c => !ids.has(c.divisionId));
       state.recreos.forEach(r => { r.grados = (r.grados || []).filter(id => id !== g.id); });
@@ -525,7 +537,13 @@
     } else if (tipo === 'del-div') {
       const found = findDivision(act.dataset.div);
       const n = state.clases.filter(c => c.divisionId === act.dataset.div).length;
-      if (n && !confirm(`Esta división tiene ${n} clases. ¿Eliminarla junto con sus clases?`)) return;
+      if (n && !(await Notifications.confirm({
+        title: 'Eliminar división',
+        text: `Esta división tiene ${n} clases. ¿Eliminarla junto con sus clases?`,
+        okLabel: 'Eliminar división',
+        cancelLabel: 'Cancelar',
+        destructive: true
+      }))) return;
       found.g.divisiones = found.g.divisiones.filter(d => d.id !== act.dataset.div);
       state.clases = state.clases.filter(c => c.divisionId !== act.dataset.div);
       save(); renderGrados(); renderAllViews();
@@ -535,7 +553,13 @@
     } else if (tipo === 'del-profe') {
       const p = state.profesores.find(x => x.id === act.dataset.profe);
       const n = state.clases.filter(c => c.profesorId === p.id).length;
-      if (n && !confirm(`Este profesor tiene ${n} clases asignadas. ¿Eliminarlo y dejar esas clases sin profesor?`)) return;
+      if (n && !(await Notifications.confirm({
+        title: 'Eliminar profesor',
+        text: `Este profesor tiene ${n} clases asignadas. ¿Eliminarlo y dejar esas clases sin profesor?`,
+        okLabel: 'Eliminar profesor',
+        cancelLabel: 'Cancelar',
+        destructive: true
+      }))) return;
       state.profesores = state.profesores.filter(x => x.id !== p.id);
       state.clases.forEach(c => { if (c.profesorId === p.id) c.profesorId = ''; });
       save(); renderProfes(); renderAllViews();
@@ -554,7 +578,16 @@
         desde: '09:00', hasta: '09:10', grados: [] });
       save(); renderRecreos(); renderAllViews();
     } else if (tipo === 'del-recreo') {
-      state.recreos = state.recreos.filter(r => r.id !== act.dataset.recreo);
+      const r = state.recreos.find(x => x.id === act.dataset.recreo);
+      if (!r) return;
+      if (!(await Notifications.confirm({
+        title: 'Eliminar recreo',
+        text: `¿Eliminar el recreo «${r.nombre}»?`,
+        okLabel: 'Eliminar recreo',
+        cancelLabel: 'Cancelar',
+        destructive: true
+      }))) return;
+      state.recreos = state.recreos.filter(x => x.id !== r.id);
       save(); renderRecreos(); renderAllViews();
     }
   });
@@ -596,7 +629,12 @@
           !o.jornada || typeof o.jornada.desde !== 'string' || typeof o.jornada.hasta !== 'string') {
         throw new Error('formato no reconocido');
       }
-      if (!confirm('Esto reemplaza el horario actual. ¿Continuar?')) return;
+      if (!(await Notifications.confirm({
+        title: 'Importar JSON',
+        text: 'Esto reemplaza el horario actual. ¿Continuar?',
+        okLabel: 'Importar',
+        cancelLabel: 'Cancelar'
+      }))) return;
       state = o;
       state.jornada.bloque = Number(state.jornada.bloque) || 60;
       if (state.recreoMinutos == null) state.recreoMinutos = 10;
@@ -606,7 +644,7 @@
       save();
       renderAll();
     } catch (err) {
-      alert('No se pudo importar el archivo: ' + err.message);
+      Notifications.error('Error al importar', 'No se pudo importar el archivo: ' + err.message);
     }
     e.target.value = '';
   });
@@ -772,7 +810,7 @@
   $('imp-backup').addEventListener('click', () =>
     download('respaldo-antes-de-importar.json', JSON.stringify(state, null, 2), 'application/json'));
 
-  $('imp-apply').addEventListener('click', () => {
+  $('imp-apply').addEventListener('click', async () => {
     if (!impCtx) return;
     const nuevo = I.buildState(impCtx.result, impOverrides());
     if (!nuevo.clases.length || !nuevo.grados.length) {
@@ -780,7 +818,13 @@
       return;
     }
     download('respaldo-antes-de-importar.json', JSON.stringify(state, null, 2), 'application/json');
-    if (!confirm(`Esto reemplaza todo el horario actual por ${nuevo.clases.length} clases importadas de ${impCtx.nombre}. ¿Continuar?`)) return;
+    if (!(await Notifications.confirm({
+      title: 'Importar Excel / CSV',
+      text: `Esto reemplaza todo el horario actual por ${nuevo.clases.length} clases importadas de ${impCtx.nombre}. ¿Continuar?`,
+      okLabel: 'Importar',
+      cancelLabel: 'Cancelar',
+      destructive: true
+    }))) return;
     state = nuevo;
     activeDia = state.dias[0] || 'lun';
     printTarget = '';
@@ -790,8 +834,8 @@
     $('import').close();
   });
 
-  $('btn-xlsx').addEventListener('click', () => {
-    if (!window.XLSX) return alert('No se pudo cargar vendor/xlsx.full.min.js');
+  $('btn-xlsx').addEventListener('click', async () => {
+    if (!window.XLSX) { await Notifications.error('Error al cargar', 'No se pudo cargar vendor/xlsx.full.min.js'); return; }
     const wb = window.XLSX.utils.book_new();
     const ws = window.XLSX.utils.aoa_to_sheet([
       ['Dia', 'Division', 'Asignatura', 'Desde', 'Hasta', 'Profesor', 'Aula'],
